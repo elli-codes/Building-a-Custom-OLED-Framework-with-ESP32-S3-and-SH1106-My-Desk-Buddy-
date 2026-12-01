@@ -1,0 +1,39 @@
+#include <Wire.h>
+
+const uint8_t OLED_ADDR = 0x3C;          // I2C address of the OLED
+
+// Send ONE command byte to the OLED
+
+uint8_t sendCommand(uint8_t cmd)
+{
+  Wire.beginTransmission(OLED_ADDR);
+  Wire.write(0x00);                      // Control byte: next byte is a COMMAND
+  Wire.write(cmd);                       // Command byte
+  return Wire.endTransmission();         // 0 = success
+}
+
+// Send ONE data byte to the display RAM
+
+uint8_t sendData(uint8_t data)
+{
+  Wire.beginTransmission(OLED_ADDR);
+  Wire.write(0x40);                      // Control byte: next byte is DATA (pixels)
+  Wire.write(data);                      // Data byte: 8 vertical pixels
+  return Wire.endTransmission();         // 0 = success
+}
+
+void setup()
+{
+  Serial.begin(115200);
+  Wire.begin();
+  delay(100);                            // let the OLED power up
+
+  uint8_t error1 = sendCommand(0xAF);    // DISPLAY ON
+  delay(1000);
+  uint8_t error2 = sendCommand(0xAE);    // DISPLAY OFF
+
+  Serial.print("Command 1: "); Serial.println(error1);
+  Serial.print("Command 2: "); Serial.println(error2);
+}
+
+void loop() { }
