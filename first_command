@@ -1,0 +1,22 @@
+#include <Wire.h>                 // Arduino's built-in I2C library
+
+const uint8_t OLED_ADDR = 0x3C;   // 7-bit address from the scanner
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin();                   // S3 SuperMini: Wire.begin(8, 9)
+  delay(100);                     // let the OLED power up
+
+  Wire.beginTransmission(OLED_ADDR); // START + address + write bit
+  Wire.write(0x00);               // control byte: Co=0, D/C#=0
+                                  // -> everything after is a command
+  Wire.write(0xAF);               // command: Display ON
+  Wire.write(0xA5);               // command: Entire Display ON
+
+  uint8_t err = Wire.endTransmission(); // send it all + STOP
+
+  Serial.print("err = ");         // 0 means every byte was ACKed
+  Serial.println(err);
+}
+
+void loop() { }                   // nothing to do
