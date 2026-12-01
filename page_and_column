@@ -1,0 +1,76 @@
+#include <Wire.h>
+
+const uint8_t OLED_ADDR = 0x3C;
+
+// Send Command
+uint8_t sendCommand(uint8_t cmd)
+{
+    Wire.beginTransmission(OLED_ADDR);
+    Wire.write(0x00);
+    Wire.write(cmd);
+    return Wire.endTransmission();
+}
+
+// Send Display Data
+uint8_t sendData(uint8_t data)
+{
+    Wire.beginTransmission(OLED_ADDR);
+    Wire.write(0x40);
+    Wire.write(data);
+    return Wire.endTransmission();
+}
+
+// Select Page
+uint8_t setPage(uint8_t page)
+{
+    return sendCommand(0xB0 | page);
+}
+
+// Select Column
+uint8_t setColumn(uint8_t column)
+{
+    uint8_t error;
+
+    // Lower 4 bits
+    error = sendCommand(column & 0x0F);
+
+    if (error != 0)
+        return error;
+
+    // Higher 4 bits
+    error = sendCommand(0x10 | (column >> 4));
+
+    return error;
+}
+
+void setup()
+{
+    Serial.begin(115200);
+    Wire.begin();
+    delay(100);
+
+    // Display ON
+    sendCommand(0xAF);
+
+    // Select Page 3
+    uint8_t error1 = setPage(3);
+
+    // Select Column 37
+    uint8_t error2 = setColumn(37);
+
+    // Write 8 vertical pixels
+    uint8_t error3 = sendData(0xFF);
+
+    Serial.print("Page Error: ");
+    Serial.println(error1);
+
+    Serial.print("Column Error: ");
+    Serial.println(error2);
+
+    Serial.print("Data Error: ");
+    Serial.println(error3);
+}
+
+void loop()
+{
+}
