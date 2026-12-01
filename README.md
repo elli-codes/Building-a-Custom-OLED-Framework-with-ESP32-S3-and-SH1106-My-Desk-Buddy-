@@ -305,4 +305,4 @@ Planned additions: a buzzer, a touch sensor and battery power with a switch.
 
 License
 
-🎥 Video tutorial: 
+🎥 Video tutorial: https://youtu.be/xdW-Eh3k7iE
