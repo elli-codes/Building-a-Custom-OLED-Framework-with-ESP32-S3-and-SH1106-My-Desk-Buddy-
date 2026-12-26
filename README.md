@@ -2,7 +2,7 @@
 A step-by-step project that brings up a 1.3-inch 128x64 SH1106 OLED (4-pin I2C module) using only the datasheet and Arduino's built-in Wire library. It starts with a single I2C command and ends with a small graphics engine and an animated robot face with glasses and eyelashes.
 
 
-🎥 Video tutorial: https://youtu.be/OUU_SRjm3ac
+🖥️📽️ YouTube Tutorial Video Link: https://youtu.be/OUU_SRjm3ac
 
 What you need
 
